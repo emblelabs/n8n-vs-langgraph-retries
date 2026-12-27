@@ -29,3 +29,5 @@ diff -u results.json replayed.json
 ```
 
 An empty diff reproduces the stored result. The script creates a temporary home for n8n and puts each batch in its local file directory. It removes that temporary database on exit. The CLI ran with network access denied on the test Mac.
+
+[Separate experiment with one email per run and a change to the history size](retention.md)

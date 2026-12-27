@@ -1,0 +1,76 @@
+{
+  "n8n": "2.50.20",
+  "input_sha256": "4281e9c093d33334d4d428ab4e664b2a8a46546b73be1707d43026b3011fecc1",
+  "control_sha256": "0cbfe3f4915bdfb954c833fad21648054d915846b87dfe5909b9000fd1ae9856",
+  "base_workflow_sha256": "8cad69575a225c674e317dabb0d4c39abcdb096f21018b00818c793a81c3465f",
+  "trials": [
+    {
+      "history_size": 2,
+      "import_sha256": "1ee9105df9d41f2a428961ba0bd15adcae8b3b9c138e8ec85fe3ebc2fe0a6cd7",
+      "runs": [
+        {
+          "sent": "F03",
+          "kept": [
+            "F03"
+          ],
+          "discarded": []
+        },
+        {
+          "sent": "F08",
+          "kept": [
+            "F08"
+          ],
+          "discarded": []
+        },
+        {
+          "sent": "F02",
+          "kept": [
+            "F02"
+          ],
+          "discarded": []
+        },
+        {
+          "sent": "F03",
+          "kept": [
+            "F03"
+          ],
+          "discarded": []
+        }
+      ]
+    },
+    {
+      "history_size": 3,
+      "import_sha256": "0974c62b86023764539f43b1e1de8115b5aa581eff7b60c574dab13df3f9be75",
+      "runs": [
+        {
+          "sent": "F03",
+          "kept": [
+            "F03"
+          ],
+          "discarded": []
+        },
+        {
+          "sent": "F08",
+          "kept": [
+            "F08"
+          ],
+          "discarded": []
+        },
+        {
+          "sent": "F02",
+          "kept": [
+            "F02"
+          ],
+          "discarded": []
+        },
+        {
+          "sent": "F03",
+          "kept": [],
+          "discarded": [
+            "F03"
+          ]
+        }
+      ]
+    }
+  ]
+}

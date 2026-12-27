@@ -35,3 +35,5 @@ diff -u results.json replayed.json
 ```
 
 An empty diff means the recorded results reproduced. The temporary database for each policy is removed after its fourth worker exits.
+
+[Separate experiment with one email per run and a change to the thread ID](retention.md)

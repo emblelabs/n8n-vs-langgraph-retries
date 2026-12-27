@@ -24,9 +24,22 @@ A broken filter that drops everything after run one would pass the next two chec
 * **n8n** fits a team that wants to inspect the two duplicate checks visually. We used two built-in [Remove Duplicates nodes](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.removeduplicates/templates-and-examples/). The first compares IDs in this delivery. The second checks survivors against that node’s history. We set its limit to 10,000 entries. [Configuration](n8n/workflow.json) · [Output](n8n/results.json)
 * **LangGraph** fits a team already keeping its own business rules in Python. Our code checked a set of IDs, and a [SQLite checkpointer](https://docs.langchain.com/oss/python/langgraph/persistence) saved state on one thread. Both versions recorded IDs. Only one consulted them on the next run. [Rule](langgraph/run.py) · [Output](langgraph/results.json)
 
-For this narrow decision, ask who owns the rule, how long the IDs should last and what happens when an ID is reused for a correction. We ran sequentially with a fresh process for each batch. We didn't test concurrent writes, history limits, model accuracy, hosted services, speed or price. These results don't establish an overall winner.
+For this narrow decision, ask who owns the rule, how long the IDs should last and what happens when an ID is reused for a correction. We ran sequentially with a fresh process for each batch. We didn't test concurrent writes, model accuracy, hosted services, speed or price. These results don't establish an overall winner.
 
-## Try the same test with a provider
+## What happens when a retry arrives after other work?
+
+In a second experiment we delivered one email per run. We sent a pass request, two other emails, then the original pass request again. All four setups let the first three messages through.
+
+| What changed? | Did the repeat get through? | Check during a demo |
+| --- | --- | --- |
+| [n8n history size](n8n/retention.md) | Yes at two items. No at three. | How much other activity can arrive before a retry? |
+| [LangGraph thread](langgraph/retention.md) | Yes on a fresh thread. No on the original one. | Which history does the worker read after a handoff? |
+
+We deliberately reduced the n8n history from its default of 10,000. In LangGraph, our Python rule read only the current thread. These are different ways to miss a duplicate.
+
+[Score the four deliveries](late-retry.ipynb) · [Open the worksheet in Colab](https://colab.research.google.com/github/emblelabs/n8n-vs-langgraph-retries/blob/main/late-retry.ipynb)
+
+## Try the original batch test with a provider
 
 Give the provider [the first batch](n8n/input.json), repeat it, reverse it, then give them [the mixed batch](n8n/control.json). Keep the workflow history intact. Ask for the message IDs that reach the next step on each run. Save four lists of IDs as JSON, using [this example](example.json) for the format. Use only these fictional IDs.
 
