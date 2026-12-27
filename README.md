@@ -44,6 +44,6 @@ The second command checks both recorded runs against the same expectations, veri
 
 ## Source and scope
 
-[Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#n8n) builds custom AI agents for enterprise workflows. We took four fields from three fictional examples in our [28-email evaluation](https://www.kaggle.com/datasets/emblelabs/ai-agent-evaluation-with-langgraph-and-28-emails). [The source records](https://emblelabs.com/assets/research/langgraph-inbox/results.json) are filed under F02, F03 and F08. Each case ID serves as a message ID. We replayed recorded proposals without calling a model or opening tickets. No client data or customer outcomes appear here.
+[Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#n8n-vs-langgraph) builds custom AI agents for enterprise workflows. We took four fields from three fictional examples in our [28-email evaluation](https://www.kaggle.com/datasets/emblelabs/ai-agent-evaluation-with-langgraph-and-28-emails). [The source records](https://emblelabs.com/assets/research/langgraph-inbox/results.json) are filed under F02, F03 and F08. Each case ID serves as a message ID. We replayed recorded proposals without calling a model or opening tickets. No client data or customer outcomes appear here.
 
 December 27, 2026 · n8n 2.50.20 · LangGraph 1.3.6 · [Compare providers on seven approval and retry tasks](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents)
