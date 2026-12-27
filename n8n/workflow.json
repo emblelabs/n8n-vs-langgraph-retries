@@ -1,0 +1,161 @@
+{
+  "name": "Which messages survive a second delivery?",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Start offline replay",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e542bb82-f56d-5d42-b3c4-5a1a29568272",
+      "parameters": {}
+    },
+    {
+      "name": "Read local batch",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        225,
+        0
+      ],
+      "id": "189ae29a-e774-5cba-82bc-ac0b64b34e37",
+      "parameters": {
+        "operation": "read",
+        "fileSelector": ".n8n-files/input.json",
+        "options": {}
+      }
+    },
+    {
+      "name": "Extract messages",
+      "type": "n8n-nodes-base.moveBinaryData",
+      "typeVersion": 1.1,
+      "position": [
+        450,
+        0
+      ],
+      "id": "24016db2-1798-59e5-904f-3046d3eb00d0",
+      "parameters": {
+        "mode": "binaryToJson",
+        "sourceKey": "data",
+        "setAllData": false,
+        "destinationKey": "drafts",
+        "options": {
+          "jsonParse": true
+        }
+      }
+    },
+    {
+      "name": "Deliveries",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        675,
+        0
+      ],
+      "id": "28e22a24-98f2-502a-894a-1cb281ea3602",
+      "parameters": {
+        "fieldToSplitOut": "drafts",
+        "include": "noOtherFields",
+        "options": {}
+      }
+    },
+    {
+      "name": "Within this batch",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        900,
+        0
+      ],
+      "id": "4d751e04-1504-5dc5-ab33-be51a2037fb4",
+      "parameters": {
+        "operation": "removeDuplicateInputItems",
+        "compare": "selectedFields",
+        "fieldsToCompare": "id",
+        "options": {}
+      }
+    },
+    {
+      "name": "Also check earlier batches",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        1125,
+        0
+      ],
+      "id": "357b367d-e085-5a9c-86f2-dd44382161eb",
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "logic": "removeItemsWithAlreadySeenKeyValues",
+        "dedupeValue": "={{ $json.id }}",
+        "options": {
+          "scope": "node",
+          "historySize": 10000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Start offline replay": {
+      "main": [
+        [
+          {
+            "node": "Read local batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read local batch": {
+      "main": [
+        [
+          {
+            "node": "Extract messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract messages": {
+      "main": [
+        [
+          {
+            "node": "Deliveries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deliveries": {
+      "main": [
+        [
+          {
+            "node": "Within this batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Within this batch": {
+      "main": [
+        [
+          {
+            "node": "Also check earlier batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

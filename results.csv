@@ -1,0 +1,5 @@
+batch,input_ids,n8n_batch_only,langgraph_batch_only,n8n_with_history,langgraph_with_history
+1,F08 F03 F03,F08 F03,F08 F03,F08 F03,F08 F03
+2,F08 F03 F03,F08 F03,F08 F03,none,none
+3,F03 F03 F08,F03 F08,F03 F08,none,none
+4,F03 F02 F02,F03 F02,F03 F02,F02,F02

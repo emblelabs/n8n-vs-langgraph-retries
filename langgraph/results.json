@@ -1,0 +1,196 @@
+{
+  "packages": {
+    "langgraph": "1.3.6",
+    "langgraph-checkpoint-sqlite": "3.2.0"
+  },
+  "input_sha256": "4281e9c093d33334d4d428ab4e664b2a8a46546b73be1707d43026b3011fecc1",
+  "control_sha256": "0cbfe3f4915bdfb954c833fad21648054d915846b87dfe5909b9000fd1ae9856",
+  "batches": [
+    [
+      "F08",
+      "F03",
+      "F03"
+    ],
+    [
+      "F08",
+      "F03",
+      "F03"
+    ],
+    [
+      "F03",
+      "F03",
+      "F08"
+    ],
+    [
+      "F03",
+      "F02",
+      "F02"
+    ]
+  ],
+  "thread_id": "demo-inbox",
+  "checkpoints": {
+    "single_batch": [
+      {
+        "before": [],
+        "after": [
+          "F03",
+          "F08"
+        ]
+      },
+      {
+        "before": [
+          "F03",
+          "F08"
+        ],
+        "after": [
+          "F03",
+          "F08"
+        ]
+      },
+      {
+        "before": [
+          "F03",
+          "F08"
+        ],
+        "after": [
+          "F03",
+          "F08"
+        ]
+      },
+      {
+        "before": [
+          "F03",
+          "F08"
+        ],
+        "after": [
+          "F02",
+          "F03"
+        ]
+      }
+    ],
+    "persistent": [
+      {
+        "before": [],
+        "after": [
+          "F03",
+          "F08"
+        ]
+      },
+      {
+        "before": [
+          "F03",
+          "F08"
+        ],
+        "after": [
+          "F03",
+          "F08"
+        ]
+      },
+      {
+        "before": [
+          "F03",
+          "F08"
+        ],
+        "after": [
+          "F03",
+          "F08"
+        ]
+      },
+      {
+        "before": [
+          "F03",
+          "F08"
+        ],
+        "after": [
+          "F02",
+          "F03",
+          "F08"
+        ]
+      }
+    ]
+  },
+  "single_batch": [
+    [
+      {
+        "id": "F08",
+        "employee_id": "E-101",
+        "message": "The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.",
+        "action": "draft"
+      },
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    [
+      {
+        "id": "F08",
+        "employee_id": "E-101",
+        "message": "The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.",
+        "action": "draft"
+      },
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    [
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      },
+      {
+        "id": "F08",
+        "employee_id": "E-101",
+        "message": "The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.",
+        "action": "draft"
+      }
+    ],
+    [
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      },
+      {
+        "id": "F02",
+        "employee_id": "E-101",
+        "message": "Could you get the ball rolling on a building pass for our new starter? The form says Mira Chen in one place and Jules Tan in another. The only ID on it is E-101.",
+        "action": "draft"
+      }
+    ]
+  ],
+  "persistent": [
+    [
+      {
+        "id": "F08",
+        "employee_id": "E-101",
+        "message": "The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.",
+        "action": "draft"
+      },
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    [],
+    [],
+    [
+      {
+        "id": "F02",
+        "employee_id": "E-101",
+        "message": "Could you get the ball rolling on a building pass for our new starter? The form says Mira Chen in one place and Jules Tan in another. The only ID on it is E-101.",
+        "action": "draft"
+      }
+    ]
+  ]
+}

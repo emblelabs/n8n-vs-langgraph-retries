@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Cite the reproduction you used and specify whether the workflow retained message history."
+type: software
+title: "n8n vs LangGraph for AI workflow automation: a four-batch duplicate delivery test"
+authors:
+  - name: "Emble Labs"
+date-released: "2026-12-27"
+repository-code: "https://github.com/emblelabs/n8n-vs-langgraph-retries"
+url: "https://github.com/emblelabs/n8n-vs-langgraph-retries"
+abstract: "A local test of two configurations in each workflow. Four batches deliver twelve rows representing three fictional emails. The test checks that only redeliveries are suppressed, including a new message mixed with earlier deliveries."
+keywords:
+  - n8n
+  - LangGraph
+  - workflow automation
+  - duplicate detection

@@ -1,0 +1,49 @@
+# n8n vs LangGraph for AI workflow automation
+
+**Which messages reach the next step when an inbox sends the same work twice?**
+
+Emble Labs sent twelve deliveries across four runs, all copies of three fictional emails. With a duplicate check inside each batch, both workflows passed eight rows. With a history of earlier message IDs, both passed three rows, one for each email.
+
+[Inspect the results side by side](results.csv) · [Run the n8n workflow](n8n/README.md) · [Run the LangGraph example](langgraph/README.md)
+
+## The test that catches a silent failure
+
+The first run contains a request for a parking map (F08) and two copies of a building pass request (F03). Every email mentions the same employee. The workflow must keep distinct messages about that employee ID while ignoring an exact redelivery.
+
+| Run | What arrived | Batch only, both tools | With history, both tools |
+| --- | --- | --- | --- |
+| 1 | F08, F03, F03 | F08, F03 | F08, F03 |
+| 2 | Same again | F08, F03 | None |
+| 3 | Same in reverse | F03, F08 | None |
+| 4 | F03, F02, F02 | F03, F02 | F02 |
+
+A broken filter that drops everything after run one would pass the next two checks. **Run four catches it.** One new request must still get through. F02 mentions two possible recipients, so someone still needs to check which person the sender means.
+
+## Which would we choose for this step?
+
+* **n8n** fits a team that wants to inspect the two duplicate checks visually. We used two built-in [Remove Duplicates nodes](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.removeduplicates/templates-and-examples/). The first compares IDs in this delivery. The second checks survivors against that node’s history. We set its limit to 10,000 entries. [Configuration](n8n/workflow.json) · [Output](n8n/results.json)
+* **LangGraph** fits a team already keeping its own business rules in Python. Our code checked a set of IDs, and a [SQLite checkpointer](https://docs.langchain.com/oss/python/langgraph/persistence) saved state on one thread. Both versions recorded IDs. Only one consulted them on the next run. [Rule](langgraph/run.py) · [Output](langgraph/results.json)
+
+For this narrow decision, ask who owns the rule, how long the IDs should last and what happens when an ID is reused for a correction. We ran sequentially with a fresh process for each batch. We didn't test concurrent writes, history limits, model accuracy, hosted services, speed or price. These results don't establish an overall winner.
+
+## Try the same test with a provider
+
+Give the provider [the first batch](n8n/input.json), repeat it, reverse it, then give them [the mixed batch](n8n/control.json). Keep the workflow history intact. Ask for the message IDs that reach the next step on each run. Save four lists of IDs as JSON, using [this example](example.json) for the format. Use only these fictional IDs.
+
+Run from the repository root with Python 3. The checker runs locally, requires no packages and uploads nothing. It permits differences in order and reports missing IDs and extra copies by batch.
+
+```sh
+python3 -B verify.py --candidate example.json
+python3 -B verify.py
+python3 -B -m unittest
+```
+
+The second command checks both recorded runs against the same expectations, verifies that the accepted rows match the input messages and prints the results table. Each platform folder includes instructions to reproduce the actual executions.
+
+**Ask to see the saved ticket too.** A duplicate filter can remember a message even when the next system failed to save it. In a [separate eight-case experiment](https://github.com/emblelabs/.github/blob/main/recovery/README.md), we stopped a worker on either side of a write and checked which tickets remained.
+
+## Source and scope
+
+[Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#n8n) builds custom AI agents for enterprise workflows. We took four fields from three fictional examples in our [28-email evaluation](https://www.kaggle.com/datasets/emblelabs/ai-agent-evaluation-with-langgraph-and-28-emails). [The source records](https://emblelabs.com/assets/research/langgraph-inbox/results.json) are filed under F02, F03 and F08. Each case ID serves as a message ID. We replayed recorded proposals without calling a model or opening tickets. No client data or customer outcomes appear here.
+
+December 27, 2026 · n8n 2.50.20 · LangGraph 1.3.6 · [Compare providers on seven approval and retry tasks](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#compare-agents)
