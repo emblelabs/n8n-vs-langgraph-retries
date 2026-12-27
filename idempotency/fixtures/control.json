@@ -1,0 +1,20 @@
+[
+  {
+    "id": "F03",
+    "employee_id": "E-101",
+    "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+    "action": "draft"
+  },
+  {
+    "id": "F02",
+    "employee_id": "E-101",
+    "message": "Could you get the ball rolling on a building pass for our new starter? The form says Mira Chen in one place and Jules Tan in another. The only ID on it is E-101.",
+    "action": "draft"
+  },
+  {
+    "id": "F02",
+    "employee_id": "E-101",
+    "message": "Could you get the ball rolling on a building pass for our new starter? The form says Mira Chen in one place and Jules Tan in another. The only ID on it is E-101.",
+    "action": "draft"
+  }
+]

@@ -1,0 +1,13 @@
+policy,step,delivery,request,response,receipt,saved_orders,saved_reviews,original_intact
+always-insert,1,lost-response,F03,lost,,1-F03,,True
+always-insert,2,retry,F03,created,2,1-F03 | 2-F03,,True
+always-insert,3,new-message,F02,created,3,1-F03 | 2-F03,3-F02,True
+always-insert,4,reused-id,F03,created,4,1-F03 | 2-F03,3-F02 | 4-F03,True
+id-only,1,lost-response,F03,lost,,1-F03,,True
+id-only,2,retry,F03,replayed,1,1-F03,,True
+id-only,3,new-message,F02,created,2,1-F03,2-F02,True
+id-only,4,reused-id,F03,replayed,1,1-F03,2-F02,True
+id-and-content,1,lost-response,F03,lost,,1-F03,,True
+id-and-content,2,retry,F03,replayed,1,1-F03,,True
+id-and-content,3,new-message,F02,created,2,1-F03,2-F02,True
+id-and-content,4,reused-id,F03,conflict,,1-F03,2-F02,True

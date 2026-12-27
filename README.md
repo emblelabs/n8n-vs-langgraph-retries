@@ -19,6 +19,10 @@ The first run contains a request for a parking map (F08) and two copies of a bui
 
 A broken filter that drops everything after run one would pass the next two checks. **Run four catches it.** One new request must still get through. F02 mentions two possible recipients, so someone still needs to check which person the sender means.
 
+## What if the order saves but the reply gets lost?
+
+Ask for the same building pass again, then change the location while keeping the original request ID. In a separate SQLite test, two rules left exactly the same order and review in the database. Only one flagged the new location as a conflict. [Run the four-step idempotency test](idempotency/README.md) or [compare the saved orders and replies](idempotency/results.csv).
+
 ## Which would we choose for this step?
 
 * **n8n** fits a team that wants to inspect the two duplicate checks visually. We used two built-in [Remove Duplicates nodes](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.removeduplicates/templates-and-examples/). The first compares IDs in this delivery. The second checks survivors against that node’s history. We set its limit to 10,000 entries. [Configuration](n8n/workflow.json) · [Output](n8n/results.json)
