@@ -37,6 +37,8 @@ In a second experiment we delivered one email per run. We sent a pass request, t
 
 We deliberately reduced the n8n history from its default of 10,000. In LangGraph, our Python rule read only the current thread. These are different ways to miss a duplicate.
 
+**Does a repeat keep a message in history?** With the two-entry n8n setting, we changed just the third message. The last copy of the building pass request passed in one trial and was discarded in the other. [Compare the 13 deliveries and run the test](n8n/repeat_history.md).
+
 [Score the four deliveries](late-retry.ipynb) · [Open the worksheet in Colab](https://colab.research.google.com/github/emblelabs/n8n-vs-langgraph-retries/blob/main/late-retry.ipynb)
 
 ## Try the original batch test with a provider

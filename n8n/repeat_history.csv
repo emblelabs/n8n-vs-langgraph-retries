@@ -1,0 +1,14 @@
+trial,history_size,step,message_id,history_output
+same_middle,2,1,F03,kept
+same_middle,2,2,F08,kept
+same_middle,2,3,F08,discarded
+same_middle,2,4,F03,discarded
+distinct_middle,2,1,F03,kept
+distinct_middle,2,2,F08,kept
+distinct_middle,2,3,F02,kept
+distinct_middle,2,4,F03,kept
+repeat_first,2,1,F03,kept
+repeat_first,2,2,F08,kept
+repeat_first,2,3,F03,discarded
+repeat_first,2,4,F02,kept
+repeat_first,2,5,F03,kept
