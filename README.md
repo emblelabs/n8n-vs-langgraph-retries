@@ -12,6 +12,8 @@ Emble Labs sent twelve deliveries across four runs, all copies of three fictiona
 
 **What if the message changes?** In a [six-batch n8n workflow with the inputs built in](n8n/corrections/README.md), the ID filter hid a move from South to North. Follow the correction into a SQLite review queue and try approving it from an out-of-date screen.
 
+[Should an approved reminder still go out?](https://github.com/emblelabs/odoo-receipt-replay/blob/main/documents/README.md) Try a standalone n8n workflow where two cardholders spend the same amount and one invoice arrives late.
+
 ## The test that catches a silent failure
 
 The first run contains a request for a parking map (F08) and two copies of a building pass request (F03). Every email mentions the same employee. The workflow must keep distinct messages about that employee ID while ignoring an exact redelivery.
