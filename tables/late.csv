@@ -1,0 +1,17 @@
+engine,version,policy,step,input_id,output_count,repeat,extra_copies,missing_new
+n8n,2.50.20,history_2,1,F03,1,0,0,0
+n8n,2.50.20,history_2,2,F08,1,0,0,0
+n8n,2.50.20,history_2,3,F02,1,0,0,0
+n8n,2.50.20,history_2,4,F03,1,1,1,0
+n8n,2.50.20,history_3,1,F03,1,0,0,0
+n8n,2.50.20,history_3,2,F08,1,0,0,0
+n8n,2.50.20,history_3,3,F02,1,0,0,0
+n8n,2.50.20,history_3,4,F03,0,1,0,0
+LangGraph,1.3.6,same_thread,1,F03,1,0,0,0
+LangGraph,1.3.6,same_thread,2,F08,1,0,0,0
+LangGraph,1.3.6,same_thread,3,F02,1,0,0,0
+LangGraph,1.3.6,same_thread,4,F03,0,1,0,0
+LangGraph,1.3.6,new_thread,1,F03,1,0,0,0
+LangGraph,1.3.6,new_thread,2,F08,1,0,0,0
+LangGraph,1.3.6,new_thread,3,F02,1,0,0,0
+LangGraph,1.3.6,new_thread,4,F03,1,1,1,0

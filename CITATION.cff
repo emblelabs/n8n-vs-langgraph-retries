@@ -21,3 +21,9 @@ references:
     repository: "https://www.kaggle.com/datasets/emblelabs/ai-agent-evaluation-with-langgraph-and-28-emails"
     url: "https://emblelabs.com/enterprise-ai-agents#inbox-test"
     version: "1"
+  - type: data
+    title: "n8n vs LangGraph for AI Workflow Retries"
+    authors:
+      - name: "Emble Labs"
+    version: "1"
+    url: "https://www.kaggle.com/datasets/emblelabs/n8n-vs-langgraph-for-ai-workflow-retries"

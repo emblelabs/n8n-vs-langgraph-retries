@@ -1,0 +1,17 @@
+engine,version,policy,batch,input_ids,output_ids,input_count,output_count,new_count,extra_copies,missing_new
+n8n,2.50.20,batch_only,1,F08 F03 F03,F08 F03,3,2,2,0,0
+n8n,2.50.20,batch_only,2,F08 F03 F03,F08 F03,3,2,0,2,0
+n8n,2.50.20,batch_only,3,F03 F03 F08,F03 F08,3,2,0,2,0
+n8n,2.50.20,batch_only,4,F03 F02 F02,F03 F02,3,2,1,1,0
+n8n,2.50.20,with_history,1,F08 F03 F03,F08 F03,3,2,2,0,0
+n8n,2.50.20,with_history,2,F08 F03 F03,none,3,0,0,0,0
+n8n,2.50.20,with_history,3,F03 F03 F08,none,3,0,0,0,0
+n8n,2.50.20,with_history,4,F03 F02 F02,F02,3,1,1,0,0
+LangGraph,1.3.6,batch_only,1,F08 F03 F03,F08 F03,3,2,2,0,0
+LangGraph,1.3.6,batch_only,2,F08 F03 F03,F08 F03,3,2,0,2,0
+LangGraph,1.3.6,batch_only,3,F03 F03 F08,F03 F08,3,2,0,2,0
+LangGraph,1.3.6,batch_only,4,F03 F02 F02,F03 F02,3,2,1,1,0
+LangGraph,1.3.6,with_history,1,F08 F03 F03,F08 F03,3,2,2,0,0
+LangGraph,1.3.6,with_history,2,F08 F03 F03,none,3,0,0,0,0
+LangGraph,1.3.6,with_history,3,F03 F03 F08,none,3,0,0,0,0
+LangGraph,1.3.6,with_history,4,F03 F02 F02,F02,3,1,1,0,0

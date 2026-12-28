@@ -6,6 +6,8 @@ Emble Labs sent twelve deliveries across four runs, all copies of three fictiona
 
 [Inspect the results side by side](results.csv) · [Run the n8n workflow](n8n/README.md) · [Run the LangGraph example](langgraph/README.md)
 
+**Which messages got through?** [Check the 45 published rows on Kaggle](https://www.kaggle.com/datasets/emblelabs/n8n-vs-langgraph-for-ai-workflow-retries) or [rebuild the tables from the recorded engine outputs](tables/README.md). Start with batch four. A filter that stops every repeat can also lose the one new request.
+
 **What if the message changes?** In a [six-batch n8n workflow with the inputs built in](n8n/corrections/README.md), the ID filter hid a move from South to North. Follow the correction into a SQLite review queue and try approving it from an out-of-date screen.
 
 ## The test that catches a silent failure
