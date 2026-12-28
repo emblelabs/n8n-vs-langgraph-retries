@@ -1,0 +1,17 @@
+policy,stored,retry,message,response,receipt,read_back,rows
+id-and-content,order,order,same,replayed,1,order,1
+id-and-content,order,order,changed,conflict,,order,1
+id-and-content,order,review,same,replayed,1,order,1
+id-and-content,order,review,changed,conflict,,order,1
+id-and-content,review,order,same,replayed,1,review,1
+id-and-content,review,order,changed,conflict,,review,1
+id-and-content,review,review,same,replayed,1,review,1
+id-and-content,review,review,changed,conflict,,review,1
+id-content-and-decision,order,order,same,replayed,1,order,1
+id-content-and-decision,order,order,changed,conflict,,order,1
+id-content-and-decision,order,review,same,conflict,,order,1
+id-content-and-decision,order,review,changed,conflict,,order,1
+id-content-and-decision,review,order,same,conflict,,review,1
+id-content-and-decision,review,order,changed,conflict,,review,1
+id-content-and-decision,review,review,same,replayed,1,review,1
+id-content-and-decision,review,review,changed,conflict,,review,1

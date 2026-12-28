@@ -1,0 +1,9 @@
+workers,scenario,trials,submissions,created,replayed,conflict
+2,order,12,24,12,12,0
+2,review,12,24,12,12,0
+2,change-action,12,24,12,0,12
+2,change-message,12,24,12,0,12
+8,order,12,96,12,84,0
+8,review,12,96,12,84,0
+8,change-action,12,96,12,36,48
+8,change-message,12,96,12,36,48

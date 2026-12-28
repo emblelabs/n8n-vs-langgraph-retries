@@ -11,6 +11,9 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parent
 CONTROL_SHA = '0cbfe3f4915bdfb954c833fad21648054d915846b87dfe5909b9000fd1ae9856'
 POLICIES = ('always-insert', 'id-only', 'id-and-content')
+# Keep the historical three-policy report reproducible. The approval exercise
+# adds one option and explicitly includes the separate, downstream decision.
+APPROVAL = 'id-content-and-decision'
 COLUMNS = ('policy', 'step', 'delivery', 'request', 'response', 'receipt',
            'saved_orders', 'saved_reviews', 'original_intact')
 
@@ -34,19 +37,20 @@ def encode(payload):
 
 def deliver(path, policy, item, decision, lose_response=False):
     """Process one delivery and close the connection before returning anything."""
-    if policy not in POLICIES or decision not in ('order', 'review'):
+    if policy not in (*POLICIES, APPROVAL) or decision not in ('order', 'review'):
         raise ValueError('Unexpected policy or decision.')
     with closing(sqlite3.connect(path)) as db:
         db.execute('BEGIN IMMEDIATE')
         db.execute('''CREATE TABLE IF NOT EXISTS work (
             number INTEGER PRIMARY KEY, request_id TEXT, body TEXT, decision TEXT)''')
-        saved = db.execute('SELECT number, body FROM work WHERE request_id=? ORDER BY number LIMIT 1',
+        saved = db.execute('SELECT number, body, decision FROM work WHERE request_id=? ORDER BY number LIMIT 1',
                            (item['id'],)).fetchone()
         if policy == 'always-insert' or saved is None:
             receipt = db.execute('INSERT INTO work(request_id,body,decision) VALUES(?,?,?)',
                                  (item['id'], encode(item), decision)).lastrowid
             response = 'created'
-        elif policy == 'id-and-content' and saved[1] != encode(item):
+        elif ((policy in ('id-and-content', APPROVAL) and saved[1] != encode(item))
+              or (policy == APPROVAL and saved[2] != decision)):
             response, receipt = 'conflict', None
         else:
             response, receipt = 'replayed', saved[0]
