@@ -2,6 +2,8 @@
 
 Eight rows passed the first duplicate check. Three passed both checks. The difference shows up when an earlier delivery arrives again in a new run.
 
+**Using the n8n editor?** [Import the example with the messages built in](corrections/README.md). It includes these four batches and two more with a change of location. The original CLI export below expects a local input file created by the runner.
+
 | Run | Deliveries | Within this batch by ID | Also check earlier runs |
 | --- | --- | --- | --- |
 | 1 | F08, F03, F03 | F08, F03 | F08, F03 |

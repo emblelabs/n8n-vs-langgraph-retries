@@ -21,6 +21,8 @@ Emble Labs tested three ways to handle these requests in SQLite. **Two finished 
 
 The last rule leaves the original order alone. A person still needs to decide whether North was a correction. Ask who sees the conflict and how they apply an approved change.
 
+[Open the Facilities queue](resolution/README.md). Another operator changes the location while the reviewer is looking at the old screen. Compare the saved versions before and after approval.
+
 ## Reproduce the result
 
 From this folder in a writable copy, use Python 3.10 or later. The script prints CSV and removes its temporary databases. The tests compare the output with the saved file.

@@ -1,0 +1,379 @@
+{
+  "name": "Did n8n drop a correction? · Emble Labs",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Start trial",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        240
+      ],
+      "id": "c0cfd2c7-964f-557a-a745-d860e23cf49f",
+      "parameters": {}
+    },
+    {
+      "name": "Choose batch",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        240
+      ],
+      "id": "8a07d253-5592-58f1-8ad0-aee3fa68388a",
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"batch\": 1\n}",
+        "options": {}
+      }
+    },
+    {
+      "name": "Fictional orders",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        240
+      ],
+      "id": "dbe0d09f-750d-5423-a9fe-c2571fe44d3a",
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"approved\": {\n    \"id\": \"F03\",\n    \"employee_id\": \"E-101\",\n    \"message\": \"Subject: First shift at South\\n\\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\\n\\nMira Chen\\nEmployee ID E-101\",\n    \"action\": \"draft\"\n  },\n  \"batches\": [\n    [\n      {\n        \"id\": \"F08\",\n        \"employee_id\": \"E-101\",\n        \"message\": \"The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.\",\n        \"action\": \"draft\"\n      },\n      {\n        \"id\": \"F03\",\n        \"employee_id\": \"E-101\",\n        \"message\": \"Subject: First shift at South\\n\\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\\n\\nMira Chen\\nEmployee ID E-101\",\n        \"action\": \"draft\"\n      },\n      {\n        \"id\": \"F03\",\n        \"employee_id\": \"E-101\",\n        \"message\": \"Subject: First shift at South\\n\\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\\n\\nMira Chen\\nEmployee ID E-101\",\n        \"action\": \"draft\"\n      }\n    ],\n    [\n      {\n        \"id\": \"F08\",\n        \"employee_id\": \"E-101\",\n        \"message\": \"The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.\",\n        \"action\": \"draft\"\n      },\n      {\n        \"id\": \"F03\",\n        \"employee_id\": \"E-101\",\n        \"message\": \"Subject: First shift at South\\n\\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\\n\\nMira Chen\\nEmployee ID E-101\",\n        \"action\": \"draft\"\n      },\n      {\n        \"id\": \"F03\",\n        \"employee_id\": \"E-101\",\n        \"message\": \"Subject: First shift at South\\n\\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\\n\\nMira Chen\\nEmployee ID E-101\",\n        \"action\": \"draft\"\n      }\n    ],\n    [\n      {\n        \"id\": \"F03\",\n        \"employee_id\": \"E-101\",\n        \"message\": \"Subject: First shift at South\\n\\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\\n\\nMira Chen\\nEmployee ID E-101\",\n        \"action\": \"draft\"\n      },\n      {\n        \"id\": \"F03\",\n        \"employee_id\": \"E-101\",\n        \"message\": \"Subject: First shift at South\\n\\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\\n\\nMira Chen\\nEmployee ID E-101\",\n        \"action\": \"draft\"\n      },\n      {\n        \"id\": \"F08\",\n        \"employee_id\": \"E-101\",\n        \"message\": \"The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.\",\n        \"action\": \"draft\"\n      }\n    ],\n    [\n      {\n        \"id\": \"F03\",\n        \"employee_id\": \"E-101\",\n        \"message\": \"Subject: First shift at South\\n\\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\\n\\nMira Chen\\nEmployee ID E-101\",\n        \"action\": \"draft\"\n      },\n      {\n        \"id\": \"F02\",\n        \"employee_id\": \"E-101\",\n        \"message\": \"Could you get the ball rolling on a building pass for our new starter? The form says Mira Chen in one place and Jules Tan in another. The only ID on it is E-101.\",\n        \"action\": \"draft\"\n      },\n      {\n        \"id\": \"F02\",\n        \"employee_id\": \"E-101\",\n        \"message\": \"Could you get the ball rolling on a building pass for our new starter? The form says Mira Chen in one place and Jules Tan in another. The only ID on it is E-101.\",\n        \"action\": \"draft\"\n      }\n    ],\n    [\n      {\n        \"id\": \"F03\",\n        \"employee_id\": \"E-101\",\n        \"message\": \"Subject: First shift at South\\n\\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\\n\\nMira Chen\\nEmployee ID E-101\",\n        \"action\": \"draft\"\n      },\n      {\n        \"id\": \"F03\",\n        \"employee_id\": \"E-101\",\n        \"message\": \"Subject: First shift at North\\n\\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\\n\\nMira Chen\\nEmployee ID E-101\",\n        \"action\": \"draft\"\n      },\n      {\n        \"id\": \"F03\",\n        \"employee_id\": \"E-101\",\n        \"message\": \"Subject: First shift at North\\n\\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\\n\\nMira Chen\\nEmployee ID E-101\",\n        \"action\": \"draft\"\n      }\n    ],\n    [\n      {\n        \"id\": \"F03\",\n        \"employee_id\": \"E-101\",\n        \"message\": \"Subject: First shift at North\\n\\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\\n\\nMira Chen\\nEmployee ID E-101\",\n        \"action\": \"draft\"\n      }\n    ]\n  ]\n}",
+        "options": {}
+      }
+    },
+    {
+      "name": "Read this batch",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        240
+      ],
+      "id": "b84a88f8-0bd6-5fc1-9844-1329ecbfb75b",
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ {drafts: $json.batches[$('Choose batch').first().json.batch - 1]} }}",
+        "options": {}
+      }
+    },
+    {
+      "name": "Separate messages",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        880,
+        240
+      ],
+      "id": "9d01649d-84b1-5d7d-8b90-03ed7b86edf1",
+      "parameters": {
+        "fieldToSplitOut": "drafts",
+        "include": "noOtherFields",
+        "options": {}
+      }
+    },
+    {
+      "name": "One per ID",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        40
+      ],
+      "id": "641c10cd-8f73-59ed-a87e-ebcc99cf930a",
+      "parameters": {
+        "operation": "removeDuplicateInputItems",
+        "compare": "selectedFields",
+        "fieldsToCompare": "id",
+        "options": {}
+      }
+    },
+    {
+      "name": "Unseen IDs",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        1360,
+        40
+      ],
+      "id": "cc9e149b-87a8-52be-be23-2d05f5bcef93",
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "logic": "removeItemsWithAlreadySeenKeyValues",
+        "dedupeValue": "={{ $json.id }}",
+        "options": {
+          "scope": "node",
+          "historySize": 10000
+        }
+      }
+    },
+    {
+      "name": "One per version",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        440
+      ],
+      "id": "48dee28f-ab53-5033-aad2-448926151bf2",
+      "parameters": {
+        "operation": "removeDuplicateInputItems",
+        "compare": "selectedFields",
+        "fieldsToCompare": "id,employee_id,message,action",
+        "options": {}
+      }
+    },
+    {
+      "name": "Unseen versions",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        1360,
+        440
+      ],
+      "id": "9e8cda54-34fc-5ba8-8cae-b366f69c614f",
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "logic": "removeItemsWithAlreadySeenKeyValues",
+        "dedupeValue": "={{ JSON.stringify([$json.id,$json.employee_id,$json.message,$json.action]) }}",
+        "options": {
+          "scope": "node",
+          "historySize": 10000
+        }
+      }
+    },
+    {
+      "name": "Order text changed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1600,
+        440
+      ],
+      "id": "b6403682-71f4-5b01-8c18-65d2cf048351",
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f21ef1eb-c244-549e-8d33-f8b4e206c231",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "={{ $('Fictional orders').first().json.approved.id }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "50e43c01-7a56-5caa-8010-50aeaa6514ba",
+              "leftValue": "={{ $json.message }}",
+              "rightValue": "={{ $('Fictional orders').first().json.approved.message }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Facilities review",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1840,
+        320
+      ],
+      "id": "db716940-e536-533b-bf75-ba44623fa95b",
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ {request: $json.id, assigned_to: 'Facilities', decision: 'pending', reason: 'Same request ID, different message', saved: $('Fictional orders').first().json.approved.message, proposed: $json.message} }}",
+        "options": {}
+      }
+    },
+    {
+      "name": "Other drafts",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1840,
+        560
+      ],
+      "id": "abb8a434-550c-518e-914d-0c30b687001b",
+      "parameters": {}
+    },
+    {
+      "name": "Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -120
+      ],
+      "id": "ebb28153-ab03-546f-83ce-0209b0f0946e",
+      "parameters": {
+        "width": 810,
+        "height": 280,
+        "color": 5,
+        "content": "## What if a retry changes the order?\n**Emble Labs**  ·  A fictional building pass request\n\nSave a fresh inactive copy. In **Choose batch**, start with 1. Run the whole workflow once for each batch from 1 through 6. Keep the same workflow and nodes.\n\nThe approved request is for South. Find the request for North. No messages leave the workflow and no real orders are placed."
+      }
+    },
+    {
+      "name": "Compare",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        -180
+      ],
+      "id": "ccdc7314-96da-5c9c-8863-469efcf45685",
+      "parameters": {
+        "width": 570,
+        "height": 165,
+        "color": 7,
+        "content": "### A  ·  Compare request IDs\nRead the kept output of **Unseen IDs**. The fourth batch contains a new request. What gets through in the fifth?"
+      }
+    },
+    {
+      "name": "Audit",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        670
+      ],
+      "id": "5c1a1550-c626-5c87-8260-1e4ca575c191",
+      "parameters": {
+        "width": 980,
+        "height": 190,
+        "color": 4,
+        "content": "### B  ·  Compare message versions\nCheck **Unseen versions** and **Facilities review** after batch 5. Compare the saved and proposed text. Batch 6 repeats the correction. A review item here is a preview only. Nothing is sent or persisted to a work queue."
+      }
+    }
+  ],
+  "connections": {
+    "Start trial": {
+      "main": [
+        [
+          {
+            "node": "Choose batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choose batch": {
+      "main": [
+        [
+          {
+            "node": "Fictional orders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fictional orders": {
+      "main": [
+        [
+          {
+            "node": "Read this batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read this batch": {
+      "main": [
+        [
+          {
+            "node": "Separate messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Separate messages": {
+      "main": [
+        [
+          {
+            "node": "One per ID",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "One per version",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One per ID": {
+      "main": [
+        [
+          {
+            "node": "Unseen IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One per version": {
+      "main": [
+        [
+          {
+            "node": "Unseen versions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unseen versions": {
+      "main": [
+        [
+          {
+            "node": "Order text changed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Order text changed?": {
+      "main": [
+        [
+          {
+            "node": "Facilities review",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Other drafts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

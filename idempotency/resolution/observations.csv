@@ -1,0 +1,13 @@
+rule,step,event,result,reviewer_saw,requested,saved_site,order_version,queue_owner,queue_status,approved_from_version,F02
+check-queue-only,1,open North request,conflict,South,North,South,1,Facilities,open,,review
+check-queue-only,2,other operator saves West,saved,,North,West,2,Facilities,open,,review
+check-queue-only,3,approve from original screen,applied,South,North,North,3,Facilities,closed,1,review
+check-queue-only,4,read again,read,North,North,North,3,Facilities,closed,1,review
+check-queue-only,5,approve if open,skipped,,North,North,3,Facilities,closed,1,review
+check-queue-only,6,repeat accepted approval,already closed,South,North,North,3,Facilities,closed,1,review
+check-order-version,1,open North request,conflict,South,North,South,1,Facilities,open,,review
+check-order-version,2,other operator saves West,saved,,North,West,2,Facilities,open,,review
+check-order-version,3,approve from original screen,reload required,South,North,West,2,Facilities,open,,review
+check-order-version,4,read again,read,West,North,West,2,Facilities,open,,review
+check-order-version,5,approve if open,applied,West,North,North,3,Facilities,closed,2,review
+check-order-version,6,repeat accepted approval,already closed,West,North,North,3,Facilities,closed,2,review

@@ -1,0 +1,484 @@
+[
+  {
+    "batch": 1,
+    "deliveries": [
+      {
+        "id": "F08",
+        "employee_id": "E-101",
+        "message": "The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.",
+        "action": "draft"
+      },
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      },
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    "by_id": [
+      {
+        "id": "F08",
+        "employee_id": "E-101",
+        "message": "The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.",
+        "action": "draft"
+      },
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    "kept_id": [
+      {
+        "id": "F08",
+        "employee_id": "E-101",
+        "message": "The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.",
+        "action": "draft"
+      },
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    "seen_id": [],
+    "by_content": [
+      {
+        "id": "F08",
+        "employee_id": "E-101",
+        "message": "The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.",
+        "action": "draft"
+      },
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    "kept_content": [
+      {
+        "id": "F08",
+        "employee_id": "E-101",
+        "message": "The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.",
+        "action": "draft"
+      },
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    "seen_content": [],
+    "review": [],
+    "other": [
+      {
+        "id": "F08",
+        "employee_id": "E-101",
+        "message": "The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.",
+        "action": "draft"
+      },
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ]
+  },
+  {
+    "batch": 2,
+    "deliveries": [
+      {
+        "id": "F08",
+        "employee_id": "E-101",
+        "message": "The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.",
+        "action": "draft"
+      },
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      },
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    "by_id": [
+      {
+        "id": "F08",
+        "employee_id": "E-101",
+        "message": "The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.",
+        "action": "draft"
+      },
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    "kept_id": [],
+    "seen_id": [
+      {
+        "id": "F08",
+        "employee_id": "E-101",
+        "message": "The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.",
+        "action": "draft"
+      },
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    "by_content": [
+      {
+        "id": "F08",
+        "employee_id": "E-101",
+        "message": "The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.",
+        "action": "draft"
+      },
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    "kept_content": [],
+    "seen_content": [
+      {
+        "id": "F08",
+        "employee_id": "E-101",
+        "message": "The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.",
+        "action": "draft"
+      },
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    "review": [],
+    "other": []
+  },
+  {
+    "batch": 3,
+    "deliveries": [
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      },
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      },
+      {
+        "id": "F08",
+        "employee_id": "E-101",
+        "message": "The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.",
+        "action": "draft"
+      }
+    ],
+    "by_id": [
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      },
+      {
+        "id": "F08",
+        "employee_id": "E-101",
+        "message": "The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.",
+        "action": "draft"
+      }
+    ],
+    "kept_id": [],
+    "seen_id": [
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      },
+      {
+        "id": "F08",
+        "employee_id": "E-101",
+        "message": "The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.",
+        "action": "draft"
+      }
+    ],
+    "by_content": [
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      },
+      {
+        "id": "F08",
+        "employee_id": "E-101",
+        "message": "The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.",
+        "action": "draft"
+      }
+    ],
+    "kept_content": [],
+    "seen_content": [
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      },
+      {
+        "id": "F08",
+        "employee_id": "E-101",
+        "message": "The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.",
+        "action": "draft"
+      }
+    ],
+    "review": [],
+    "other": []
+  },
+  {
+    "batch": 4,
+    "deliveries": [
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      },
+      {
+        "id": "F02",
+        "employee_id": "E-101",
+        "message": "Could you get the ball rolling on a building pass for our new starter? The form says Mira Chen in one place and Jules Tan in another. The only ID on it is E-101.",
+        "action": "draft"
+      },
+      {
+        "id": "F02",
+        "employee_id": "E-101",
+        "message": "Could you get the ball rolling on a building pass for our new starter? The form says Mira Chen in one place and Jules Tan in another. The only ID on it is E-101.",
+        "action": "draft"
+      }
+    ],
+    "by_id": [
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      },
+      {
+        "id": "F02",
+        "employee_id": "E-101",
+        "message": "Could you get the ball rolling on a building pass for our new starter? The form says Mira Chen in one place and Jules Tan in another. The only ID on it is E-101.",
+        "action": "draft"
+      }
+    ],
+    "kept_id": [
+      {
+        "id": "F02",
+        "employee_id": "E-101",
+        "message": "Could you get the ball rolling on a building pass for our new starter? The form says Mira Chen in one place and Jules Tan in another. The only ID on it is E-101.",
+        "action": "draft"
+      }
+    ],
+    "seen_id": [
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    "by_content": [
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      },
+      {
+        "id": "F02",
+        "employee_id": "E-101",
+        "message": "Could you get the ball rolling on a building pass for our new starter? The form says Mira Chen in one place and Jules Tan in another. The only ID on it is E-101.",
+        "action": "draft"
+      }
+    ],
+    "kept_content": [
+      {
+        "id": "F02",
+        "employee_id": "E-101",
+        "message": "Could you get the ball rolling on a building pass for our new starter? The form says Mira Chen in one place and Jules Tan in another. The only ID on it is E-101.",
+        "action": "draft"
+      }
+    ],
+    "seen_content": [
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    "review": [],
+    "other": [
+      {
+        "id": "F02",
+        "employee_id": "E-101",
+        "message": "Could you get the ball rolling on a building pass for our new starter? The form says Mira Chen in one place and Jules Tan in another. The only ID on it is E-101.",
+        "action": "draft"
+      }
+    ]
+  },
+  {
+    "batch": 5,
+    "deliveries": [
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      },
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at North\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      },
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at North\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    "by_id": [
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    "kept_id": [],
+    "seen_id": [
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    "by_content": [
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      },
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at North\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    "kept_content": [
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at North\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    "seen_content": [
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    "review": [
+      {
+        "request": "F03",
+        "assigned_to": "Facilities",
+        "decision": "pending",
+        "reason": "Same request ID, different message",
+        "saved": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "proposed": "Subject: First shift at North\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101"
+      }
+    ],
+    "other": []
+  },
+  {
+    "batch": 6,
+    "deliveries": [
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at North\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    "by_id": [
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at North\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    "kept_id": [],
+    "seen_id": [
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at North\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    "by_content": [
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at North\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    "kept_content": [],
+    "seen_content": [
+      {
+        "id": "F03",
+        "employee_id": "E-101",
+        "message": "Subject: First shift at North\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+        "action": "draft"
+      }
+    ],
+    "review": [],
+    "other": []
+  }
+]
