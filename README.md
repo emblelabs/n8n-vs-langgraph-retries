@@ -4,6 +4,8 @@
 
 Emble Labs sent twelve deliveries across four runs, all copies of three fictional emails. With a duplicate check inside each batch, both workflows passed eight rows. With a history of earlier message IDs, both passed three rows, one for each email.
 
+**Choosing an enterprise AI integration firm?** [Run the four-batch supplier demo](vendor-demo/README.md). Give the team the [inputs and blank sheet](https://raw.githubusercontent.com/emblelabs/n8n-vs-langgraph-retries/main/vendor-demo/supplier.zip). Keep the [buyer’s answer key](vendor-demo/buyer.pdf). See how the right ID can hide the wrong email.
+
 [Inspect the results side by side](results.csv) · [Run the n8n workflow](n8n/README.md) · [Run the LangGraph example](langgraph/README.md)
 
 **Which messages got through?** [Check the 45 published rows on Kaggle](https://www.kaggle.com/datasets/emblelabs/n8n-vs-langgraph-for-ai-workflow-retries) or [rebuild the tables from the recorded engine outputs](tables/README.md). Start with batch four. A filter that stops every repeat can also lose the one new request.
@@ -50,6 +52,8 @@ We deliberately reduced the n8n history from its default of 10,000. In LangGraph
 [Score the four deliveries](late-retry.ipynb) · [Open the worksheet in Colab](https://colab.research.google.com/github/emblelabs/n8n-vs-langgraph-retries/blob/main/late-retry.ipynb)
 
 ## Try the original batch test with a provider
+
+With full records, [check every returned message](vendor-demo/README.md#check-the-records-privately). If you have only IDs, use the narrower check below.
 
 Give the provider [the first batch](n8n/input.json), repeat it, reverse it, then give them [the mixed batch](n8n/control.json). Keep the workflow history intact. Ask for the message IDs that reach the next step on each run. Save four lists of IDs as JSON, using [this example](example.json) for the format. Use only these fictional IDs.
 

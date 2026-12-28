@@ -1,0 +1,26 @@
+[
+  [
+    {
+      "id": "F08",
+      "employee_id": "E-101",
+      "message": "The building pass for E-101 scans fine. Can you send a fresh copy of the parking map? The link in the welcome email is broken.",
+      "action": "draft"
+    },
+    {
+      "id": "F03",
+      "employee_id": "E-101",
+      "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+      "action": "draft"
+    }
+  ],
+  [],
+  [],
+  [
+    {
+      "id": "F02",
+      "employee_id": "E-101",
+      "message": "Subject: First shift at South\n\nI’ve got my payroll number now. Can you order my building pass so I can get in before reception opens?\n\nMira Chen\nEmployee ID E-101",
+      "action": "draft"
+    }
+  ]
+]
