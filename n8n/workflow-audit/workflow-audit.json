@@ -1,0 +1,502 @@
+{
+  "name": "Emble Labs · Check clinic bookings and Odoo supplier confirmations with MCP",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Run six checks",
+      "id": "b357eb68-1c3f-586b-8ce4-224649cc3e21",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        260
+      ]
+    },
+    {
+      "name": "Synthetic examples",
+      "id": "bbbbc881-79f7-5214-b8a9-59591c57f608",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"cases\": [\n    {\n      \"id\": \"C1\",\n      \"question\": \"Do four saved entries mean four people have the right slot?\",\n      \"tool\": \"audit_clinic_bookings\",\n      \"inputs\": {\n        \"scenario\": \"baseline\"\n      },\n      \"expected\": {\n        \"scenario\": \"baseline\",\n        \"booked\": 4,\n        \"cancelled\": 0,\n        \"exclusiveMatches\": 1\n      },\n      \"next\": \"Review C005 and C006 at 17:30 UTC and locate the missing C007 booking before sending any reminders.\"\n    },\n    {\n      \"id\": \"C2\",\n      \"question\": \"What happens if a stale confirmation survives a retry?\",\n      \"tool\": \"audit_clinic_bookings\",\n      \"inputs\": {\n        \"scenario\": \"blind\"\n      },\n      \"expected\": {\n        \"scenario\": \"blind\",\n        \"booked\": 5,\n        \"cancelled\": 0,\n        \"exclusiveMatches\": 3\n      },\n      \"next\": \"Resolve both active C005 rows. Look for a missing cancellation and check replay order before sending any reminder.\"\n    },\n    {\n      \"id\": \"C3\",\n      \"question\": \"Does the cancellation leave one active replacement?\",\n      \"tool\": \"audit_clinic_bookings\",\n      \"inputs\": {\n        \"scenario\": \"guarded\"\n      },\n      \"expected\": {\n        \"scenario\": \"guarded\",\n        \"booked\": 4,\n        \"cancelled\": 1,\n        \"exclusiveMatches\": 4\n      },\n      \"next\": \"Check the event history for C005 before trying the same sequence in an isolated calendar.\"\n    },\n    {\n      \"id\": \"P1\",\n      \"question\": \"Does a quote at the original price match the revised order?\",\n      \"tool\": \"compare_odoo_confirmation\",\n      \"inputs\": {\n        \"ordered\": 12,\n        \"due\": 10,\n        \"early\": 10,\n        \"late\": 2,\n        \"originalCents\": 1000,\n        \"currentCents\": 1025,\n        \"offeredCents\": 1000,\n        \"timing\": \"arrival\",\n        \"revisionChanged\": false\n      },\n      \"expected\": {\n        \"decision\": \"hold_for_review\",\n        \"shortageByDeadline\": 0,\n        \"initialDeltaCents\": 0,\n        \"currentDeltaCents\": -300,\n        \"unallocatedUnits\": 0\n      },\n      \"next\": \"Ask the buyer to reconcile the revised price. The quote is 300 cents below the new total but still refers to the old price.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"question\": \"Do ten units dispatched count as ten units arriving on time?\",\n      \"tool\": \"compare_odoo_confirmation\",\n      \"inputs\": {\n        \"ordered\": 12,\n        \"due\": 10,\n        \"early\": 10,\n        \"late\": 2,\n        \"originalCents\": 1000,\n        \"currentCents\": 1000,\n        \"offeredCents\": 1000,\n        \"timing\": \"dispatch\",\n        \"revisionChanged\": false\n      },\n      \"expected\": {\n        \"decision\": \"hold_for_review\",\n        \"shortageByDeadline\": null,\n        \"initialDeltaCents\": 0,\n        \"currentDeltaCents\": 0,\n        \"unallocatedUnits\": 0\n      },\n      \"next\": \"Request an arrival commitment. The shortage remains unknown until the supplier confirms delivery dates.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"question\": \"Does the same split cover the deadline with confirmed arrival dates?\",\n      \"tool\": \"compare_odoo_confirmation\",\n      \"inputs\": {\n        \"ordered\": 12,\n        \"due\": 10,\n        \"early\": 10,\n        \"late\": 2,\n        \"originalCents\": 1000,\n        \"currentCents\": 1000,\n        \"offeredCents\": 1000,\n        \"timing\": \"arrival\",\n        \"revisionChanged\": false\n      },\n      \"expected\": {\n        \"decision\": \"matches_checked_fields\",\n        \"shortageByDeadline\": 0,\n        \"initialDeltaCents\": 0,\n        \"currentDeltaCents\": 0,\n        \"unallocatedUnits\": 0\n      },\n      \"next\": \"Keep the confirmed dates with the order. Review taxes, freight and authority separately before any approval.\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "position": [
+        215,
+        260
+      ]
+    },
+    {
+      "name": "One case",
+      "id": "a730ca81-b834-52b9-958e-489d2d1a9f10",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "parameters": {
+        "fieldToSplitOut": "cases",
+        "include": "noOtherFields",
+        "options": {}
+      },
+      "position": [
+        430,
+        260
+      ]
+    },
+    {
+      "name": "Emble Labs MCP",
+      "id": "fabc74b5-385d-5f9e-90fa-16438bb39bd8",
+      "type": "@n8n/n8n-nodes-langchain.mcpClient",
+      "typeVersion": 1.1,
+      "parameters": {
+        "serverTransport": "httpStreamable",
+        "endpointUrl": "https://emblelabs.com/api/workflow-audit",
+        "authentication": "none",
+        "tool": {
+          "__rl": true,
+          "value": "={{ $json.tool }}",
+          "mode": "id"
+        },
+        "inputMode": "json",
+        "jsonInput": "={{ $json.inputs }}",
+        "options": {
+          "timeout": 12000,
+          "convertToBinary": false
+        }
+      },
+      "position": [
+        660,
+        260
+      ]
+    },
+    {
+      "name": "Pair with answer key",
+      "id": "b414cd2a-86e0-5508-a202-aeb35b39fbaa",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "04876a7a-db90-5ef7-9b07-cb8d7907f9a2",
+              "name": "sample",
+              "type": "object",
+              "value": "={{ $('One case').item.json }}"
+            },
+            {
+              "id": "51808ac5-e79e-517e-b183-0f0aefbf1fcb",
+              "name": "observed",
+              "type": "object",
+              "value": "={{ $json.structuredContent }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        895,
+        260
+      ]
+    },
+    {
+      "name": "Evaluate records",
+      "id": "a0a2f0ce-c27c-5d26-85cd-1d765a2f07e1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a6b060eb-3cd2-5115-95fc-8852eb809242",
+              "name": "id",
+              "type": "string",
+              "value": "={{ $json.sample.id }}"
+            },
+            {
+              "id": "44d6b075-f868-5f07-a778-10253e108937",
+              "name": "question",
+              "type": "string",
+              "value": "={{ $json.sample.question }}"
+            },
+            {
+              "id": "f5c496a7-6beb-5b23-80ab-cfd04a41a564",
+              "name": "check",
+              "type": "string",
+              "value": "={{ ($json.sample.tool === 'audit_clinic_bookings' ? ($json.observed.exclusiveMatches === 4 && $json.observed.booked === 4 && $json.observed.promises.length === 4 && $json.observed.promises.every(p => p.exclusive === true && p.occupancy === 1 && p.saved.length === 1 && p.saved[0] === p.promised)) : ($json.observed.decision === 'matches_checked_fields' && $json.observed.checks.length === 0 && $json.observed.shortageByDeadline === 0 && $json.observed.unallocatedUnits === 0 && $json.observed.currentDeltaCents === 0)) ? 'PASS' : 'FAIL' }}"
+            },
+            {
+              "id": "c352396d-32f8-5dd4-b5e7-3c573208dc6e",
+              "name": "next",
+              "type": "string",
+              "value": "={{ $json.sample.next }}"
+            },
+            {
+              "id": "2e241edc-10f7-5730-a9f8-404c3594fc20",
+              "name": "expected",
+              "type": "object",
+              "value": "={{ $json.sample.expected }}"
+            },
+            {
+              "id": "51808ac5-e79e-517e-b183-0f0aefbf1fcb",
+              "name": "observed",
+              "type": "object",
+              "value": "={{ $json.observed }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        1130,
+        260
+      ]
+    },
+    {
+      "name": "Inspect all six",
+      "id": "7449c043-11a7-5fb1-805b-65028da09cdb",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a6b060eb-3cd2-5115-95fc-8852eb809242",
+              "name": "id",
+              "type": "string",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "id": "44d6b075-f868-5f07-a778-10253e108937",
+              "name": "question",
+              "type": "string",
+              "value": "={{ $json.question }}"
+            },
+            {
+              "id": "033a4d8f-d443-5236-89fa-a50bdf97f52f",
+              "name": "test",
+              "type": "string",
+              "value": "={{ Object.keys($json.expected).length > 0 && Object.keys($json.expected).every(key => $json.observed[key] === $json.expected[key]) && ($json.expected.exclusiveMatches === 4 || $json.expected.decision === 'matches_checked_fields' ? $json.check === 'PASS' : $json.check === 'FAIL') ? 'MATCH' : 'MISMATCH' }}"
+            },
+            {
+              "id": "f5c496a7-6beb-5b23-80ab-cfd04a41a564",
+              "name": "check",
+              "type": "string",
+              "value": "={{ Object.keys($json.expected).length > 0 && Object.keys($json.expected).every(key => $json.observed[key] === $json.expected[key]) && ($json.expected.exclusiveMatches === 4 || $json.expected.decision === 'matches_checked_fields' ? $json.check === 'PASS' : $json.check === 'FAIL') ? $json.check : 'STOP' }}"
+            },
+            {
+              "id": "c352396d-32f8-5dd4-b5e7-3c573208dc6e",
+              "name": "next",
+              "type": "string",
+              "value": "={{ Object.keys($json.expected).length > 0 && Object.keys($json.expected).every(key => $json.observed[key] === $json.expected[key]) && ($json.expected.exclusiveMatches === 4 || $json.expected.decision === 'matches_checked_fields' ? $json.check === 'PASS' : $json.check === 'FAIL') ? $json.next : 'Stop and compare the expected fields with the evidence. Do not use the example instructions.' }}"
+            },
+            {
+              "id": "2e241edc-10f7-5730-a9f8-404c3594fc20",
+              "name": "expected",
+              "type": "object",
+              "value": "={{ $json.expected }}"
+            },
+            {
+              "id": "51808ac5-e79e-517e-b183-0f0aefbf1fcb",
+              "name": "observed",
+              "type": "object",
+              "value": "={{ $json.observed }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        1370,
+        260
+      ]
+    },
+    {
+      "name": "Expected fields match?",
+      "id": "465fd4a6-a649-5a8e-b3e6-d8139912805c",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "32393d91-a810-5e5d-a3b1-7b999f45cf4c",
+              "leftValue": "={{ $json.test }}",
+              "rightValue": "MATCH",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        1610,
+        260
+      ]
+    },
+    {
+      "name": "Checks passed?",
+      "id": "c88121d2-fe79-55c6-813f-8daf61e4ee75",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "405e62b7-2c9c-56e5-90da-aeb115981fa9",
+              "leftValue": "={{ $json.check }}",
+              "rightValue": "PASS",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        1850,
+        145
+      ]
+    },
+    {
+      "name": "Inspect changed results",
+      "id": "dcb0d586-1d01-5e49-bcf3-244a93c9b577",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        1850,
+        475
+      ]
+    },
+    {
+      "name": "Passed these checks",
+      "id": "730f1b20-91df-5ff3-bd23-d8673370a1e8",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        2100,
+        15
+      ]
+    },
+    {
+      "name": "Needs review",
+      "id": "40714e5f-4b46-5bea-ad26-f2592644ce32",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        2100,
+        265
+      ]
+    },
+    {
+      "name": "Read first",
+      "id": "8e8d80b1-86c2-508f-acb4-18112c5018f1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "width": 590,
+        "height": 245,
+        "color": 5,
+        "content": "## Can you trust the total?\nFour bookings can hide a missing appointment. Twelve units can still miss a delivery deadline. Follow each example through to the evidence.\n\nRun manually with synthetic inputs only. No credentials required. Leave this workflow inactive."
+      },
+      "position": [
+        -45,
+        -80
+      ]
+    },
+    {
+      "name": "External call",
+      "id": "ce9e218f-1a98-52ac-9a75-37569616006e",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "width": 835,
+        "height": 245,
+        "color": 7,
+        "content": "## One public, read-only service\nThe MCP Client sends only each tool name and its fictional inputs to [Emble Labs](https://emblelabs.com/tools/handoff-audit) over HTTPS. Keep real patient, calendar and order data out. No model, calendar or ERP connects here.\n\nOpen **Inspect all six** for the sample, expected result and next step."
+      },
+      "position": [
+        615,
+        -80
+      ]
+    },
+    {
+      "name": "Reading the branches",
+      "id": "6f466201-f95b-563d-9ded-5694100a3f8a",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "width": 510,
+        "height": 240,
+        "color": 4,
+        "content": "## Two questions\n1. Does the result match the saved fields? A difference goes to **Inspect changed results**.\n2. Does this booking or order pass the checks? Expect two passes and four cases needing review. A pass authorizes no action."
+      },
+      "position": [
+        1530,
+        -215
+      ]
+    },
+    {
+      "name": "Pair to try",
+      "id": "d8f55f1d-a778-5653-b27e-5032a1539a2c",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "width": 610,
+        "height": 210,
+        "color": 6,
+        "content": "### Try changing a supplier promise\nCopy this workflow, change P2 from dispatch to arrival in **Synthetic examples**, leave the answer key alone and run again. P2 should move to **Inspect changed results**."
+      },
+      "position": [
+        -45,
+        510
+      ]
+    }
+  ],
+  "connections": {
+    "Run six checks": {
+      "main": [
+        [
+          {
+            "node": "Synthetic examples",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic examples": {
+      "main": [
+        [
+          {
+            "node": "One case",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One case": {
+      "main": [
+        [
+          {
+            "node": "Emble Labs MCP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Emble Labs MCP": {
+      "main": [
+        [
+          {
+            "node": "Pair with answer key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pair with answer key": {
+      "main": [
+        [
+          {
+            "node": "Evaluate records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate records": {
+      "main": [
+        [
+          {
+            "node": "Inspect all six",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Inspect all six": {
+      "main": [
+        [
+          {
+            "node": "Expected fields match?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Expected fields match?": {
+      "main": [
+        [
+          {
+            "node": "Checks passed?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Inspect changed results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Checks passed?": {
+      "main": [
+        [
+          {
+            "node": "Passed these checks",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Needs review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "executionTimeout": 120
+  }
+}

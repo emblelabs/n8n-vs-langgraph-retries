@@ -14,6 +14,8 @@ Emble Labs sent twelve deliveries across four runs, all copies of three fictiona
 
 [Should an approved reminder still go out?](https://github.com/emblelabs/odoo-receipt-replay/blob/main/documents/README.md) Try a standalone n8n workflow where two cardholders spend the same amount and one invoice arrives late.
 
+**Can you trust the confirmation?** [Run six checks in n8n with the built-in MCP Client](n8n/workflow-audit/README.md). Follow a double booking and an order where the supplier promised a dispatch date but the buyer needed an arrival date. No account or API key is needed for the two public tools.
+
 ## The test that catches a silent failure
 
 The first run contains a request for a parking map (F08) and two copies of a building pass request (F03). Every email mentions the same employee. The workflow must keep distinct messages about that employee ID while ignoring an exact redelivery.

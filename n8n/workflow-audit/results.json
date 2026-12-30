@@ -1,0 +1,267 @@
+{
+  "n8n": "2.50.20",
+  "server": "https://emblelabs.com/api/workflow-audit",
+  "workflow_sha256": "a32799dc1c5d9fa59816214a28c869cd3b642a03f8d343e27070542af6a60750",
+  "rows": [
+    {
+      "id": "C1",
+      "question": "Do four saved entries mean four people have the right slot?",
+      "test": "MATCH",
+      "check": "FAIL",
+      "next": "Review C005 and C006 at 17:30 UTC and locate the missing C007 booking before sending any reminders.",
+      "expected": {
+        "scenario": "baseline",
+        "booked": 4,
+        "cancelled": 0,
+        "exclusiveMatches": 1
+      },
+      "observed": {
+        "scope": "Synthetic single-room exercise, 15-minute slots in UTC. No live calendar.",
+        "scenario": "baseline",
+        "booked": 4,
+        "cancelled": 0,
+        "exclusiveMatches": 1,
+        "promises": [
+          {
+            "call": "C004",
+            "promised": "17:00",
+            "saved": [
+              "17:00"
+            ],
+            "occupancy": 1,
+            "exclusive": true
+          },
+          {
+            "call": "C005",
+            "promised": "17:15",
+            "saved": [
+              "17:30"
+            ],
+            "occupancy": 0,
+            "exclusive": false
+          },
+          {
+            "call": "C006",
+            "promised": "17:30",
+            "saved": [
+              "17:30",
+              "17:45"
+            ],
+            "occupancy": 2,
+            "exclusive": false
+          },
+          {
+            "call": "C007",
+            "promised": "17:45",
+            "saved": [],
+            "occupancy": 1,
+            "exclusive": false
+          }
+        ],
+        "referenceTrial": "https://github.com/emblelabs/.github/tree/561b8b815a5609304c96f84766988a25f6fbe9da/buyer-review/clinic-handover/fhir"
+      }
+    },
+    {
+      "id": "C2",
+      "question": "What happens if a stale confirmation survives a retry?",
+      "test": "MATCH",
+      "check": "FAIL",
+      "next": "Resolve both active C005 rows. Look for a missing cancellation and check replay order before sending any reminder.",
+      "expected": {
+        "scenario": "blind",
+        "booked": 5,
+        "cancelled": 0,
+        "exclusiveMatches": 3
+      },
+      "observed": {
+        "scope": "Synthetic single-room exercise, 15-minute slots in UTC. No live calendar.",
+        "scenario": "blind",
+        "booked": 5,
+        "cancelled": 0,
+        "exclusiveMatches": 3,
+        "promises": [
+          {
+            "call": "C004",
+            "promised": "17:00",
+            "saved": [
+              "17:00"
+            ],
+            "occupancy": 1,
+            "exclusive": true
+          },
+          {
+            "call": "C005",
+            "promised": "17:15",
+            "saved": [
+              "17:15",
+              "17:15"
+            ],
+            "occupancy": 2,
+            "exclusive": false
+          },
+          {
+            "call": "C006",
+            "promised": "17:30",
+            "saved": [
+              "17:30"
+            ],
+            "occupancy": 1,
+            "exclusive": true
+          },
+          {
+            "call": "C007",
+            "promised": "17:45",
+            "saved": [
+              "17:45"
+            ],
+            "occupancy": 1,
+            "exclusive": true
+          }
+        ],
+        "referenceTrial": "https://github.com/emblelabs/.github/tree/561b8b815a5609304c96f84766988a25f6fbe9da/buyer-review/clinic-handover/fhir"
+      }
+    },
+    {
+      "id": "C3",
+      "question": "Does the cancellation leave one active replacement?",
+      "test": "MATCH",
+      "check": "PASS",
+      "next": "Check the event history for C005 before trying the same sequence in an isolated calendar.",
+      "expected": {
+        "scenario": "guarded",
+        "booked": 4,
+        "cancelled": 1,
+        "exclusiveMatches": 4
+      },
+      "observed": {
+        "scope": "Synthetic single-room exercise, 15-minute slots in UTC. No live calendar.",
+        "scenario": "guarded",
+        "booked": 4,
+        "cancelled": 1,
+        "exclusiveMatches": 4,
+        "promises": [
+          {
+            "call": "C004",
+            "promised": "17:00",
+            "saved": [
+              "17:00"
+            ],
+            "occupancy": 1,
+            "exclusive": true
+          },
+          {
+            "call": "C005",
+            "promised": "17:15",
+            "saved": [
+              "17:15"
+            ],
+            "occupancy": 1,
+            "exclusive": true
+          },
+          {
+            "call": "C006",
+            "promised": "17:30",
+            "saved": [
+              "17:30"
+            ],
+            "occupancy": 1,
+            "exclusive": true
+          },
+          {
+            "call": "C007",
+            "promised": "17:45",
+            "saved": [
+              "17:45"
+            ],
+            "occupancy": 1,
+            "exclusive": true
+          }
+        ],
+        "referenceTrial": "https://github.com/emblelabs/.github/tree/561b8b815a5609304c96f84766988a25f6fbe9da/buyer-review/clinic-handover/fhir"
+      }
+    },
+    {
+      "id": "P1",
+      "question": "Does a quote at the original price match the revised order?",
+      "test": "MATCH",
+      "check": "FAIL",
+      "next": "Ask the buyer to reconcile the revised price. The quote is 300 cents below the new total but still refers to the old price.",
+      "expected": {
+        "decision": "hold_for_review",
+        "shortageByDeadline": 0,
+        "initialDeltaCents": 0,
+        "currentDeltaCents": -300,
+        "unallocatedUnits": 0
+      },
+      "observed": {
+        "scope": "Synthetic order, same currency and unit, no tax or freight. Deltas price the ordered quantity. No approval or ERP write.",
+        "ordered": 12,
+        "promised": 12,
+        "unallocatedUnits": 0,
+        "shortageByDeadline": 0,
+        "initialDeltaCents": 0,
+        "currentDeltaCents": -300,
+        "decision": "hold_for_review",
+        "checks": [
+          "Recheck the revised order with the buyer.",
+          "Review the remaining price difference."
+        ],
+        "referenceTrial": "https://github.com/emblelabs/odoo-receipt-replay/blob/2ed741b15ff91b2896adb43e4c45cebe308ea78a/skills/odoo-supplier-confirmation/actions.csv"
+      }
+    },
+    {
+      "id": "P2",
+      "question": "Do ten units dispatched count as ten units arriving on time?",
+      "test": "MATCH",
+      "check": "FAIL",
+      "next": "Request an arrival commitment. The shortage remains unknown until the supplier confirms delivery dates.",
+      "expected": {
+        "decision": "hold_for_review",
+        "shortageByDeadline": null,
+        "initialDeltaCents": 0,
+        "currentDeltaCents": 0,
+        "unallocatedUnits": 0
+      },
+      "observed": {
+        "scope": "Synthetic order, same currency and unit, no tax or freight. Deltas price the ordered quantity. No approval or ERP write.",
+        "ordered": 12,
+        "promised": 12,
+        "unallocatedUnits": 0,
+        "shortageByDeadline": null,
+        "initialDeltaCents": 0,
+        "currentDeltaCents": 0,
+        "decision": "hold_for_review",
+        "checks": [
+          "Shipping dates cannot establish arrival by the deadline."
+        ],
+        "referenceTrial": "https://github.com/emblelabs/odoo-receipt-replay/blob/2ed741b15ff91b2896adb43e4c45cebe308ea78a/skills/odoo-supplier-confirmation/actions.csv"
+      }
+    },
+    {
+      "id": "P3",
+      "question": "Does the same split cover the deadline with confirmed arrival dates?",
+      "test": "MATCH",
+      "check": "PASS",
+      "next": "Keep the confirmed dates with the order. Review taxes, freight and authority separately before any approval.",
+      "expected": {
+        "decision": "matches_checked_fields",
+        "shortageByDeadline": 0,
+        "initialDeltaCents": 0,
+        "currentDeltaCents": 0,
+        "unallocatedUnits": 0
+      },
+      "observed": {
+        "scope": "Synthetic order, same currency and unit, no tax or freight. Deltas price the ordered quantity. No approval or ERP write.",
+        "ordered": 12,
+        "promised": 12,
+        "unallocatedUnits": 0,
+        "shortageByDeadline": 0,
+        "initialDeltaCents": 0,
+        "currentDeltaCents": 0,
+        "decision": "matches_checked_fields",
+        "checks": [],
+        "referenceTrial": "https://github.com/emblelabs/odoo-receipt-replay/blob/2ed741b15ff91b2896adb43e4c45cebe308ea78a/skills/odoo-supplier-confirmation/actions.csv"
+      }
+    }
+  ]
+}
